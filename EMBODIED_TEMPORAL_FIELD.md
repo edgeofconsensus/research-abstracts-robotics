@@ -119,6 +119,27 @@ Model comparison should evaluate out-of-sample prediction, intervention response
 
 **Interpretation.** A stable rhythm or simple frequency ratio does not by itself distinguish a centralized reference from distributed coupling.
 
+### E5. When does selective desynchronization improve recovery?
+
+**Hypothesis.** During a disturbance, temporarily weakening a selected timing relationship can let a limb adapt to actual contact or let the body disengage from a misleading environmental rhythm. The predicted benefit is a return to stable task performance. A fixed nonzero phase difference, including alternating legs half a cycle apart, is still phase locking.
+
+**Candidate intervention.** For a rhythmic component $i$ with an identifiable phase, let $K_{ij}$ be its nominal coupling to component $j$, $\delta_{ij}$ the target value of $\phi_j-\phi_i$, and $f_i$ the local sensory feedback in phase-rate units. One simulation model is
+
+$$
+\dot{\phi}_i = \omega_i + f_i + \sum_j a_{ij}(t) K_{ij}\sin(\phi_j-\phi_i-\delta_{ij}), \qquad 0 \leq a_{ij}(t) \leq 1.
+$$
+
+Use $a_{ij}=1$ during ordinary motion. On a prespecified contact or cue-reliability event, ramp down only the affected gains for a bounded interval. Restore them smoothly on recovery. If the interval expires before safe coordination returns, hand control to the same balance fallback used in every comparison. Keep sensor timestamps, physics steps, support feedback and actuator limits identical across conditions.
+
+| Simulator case | Timing relationship to vary | Observable prediction |
+| --- | --- | --- |
+| A stance foot still carries load at its scheduled lift-off because the opposite foot lands late. | Temporarily weaken the gait reference for the loaded limb while local load feedback governs lift-off. | The limb can delay lift-off until load transfers, with fewer support failures or faster recovery. |
+| A periodic visual cue drifts away from the actual timing of terrain contacts. | Temporarily weaken coupling to that external cue while proprioceptive and contact feedback continue. | Fewer mistimed steps during drift, followed by reacquisition when the cue becomes predictive again. |
+
+**Comparisons.** Use paired terrain and disturbance seeds for nominal coupling, the best fixed phase offset, continuously weak coupling, event-triggered release, and a time-shuffled release matched in duration and gain. Include undisturbed trials and a local-feedback-only controller. Tune all conditions on training trials and evaluate on held-out perturbations. Local force feedback with decoupled leg oscillators has already been demonstrated on a quadruped, which makes it a relevant baseline. [Owaki et al., *Simple robot suggests physical interlimb communication is essential for quadruped walking*](https://pmc.ncbi.nlm.nih.gov/articles/PMC3565797/).
+
+**Readout and decision.** Record commanded gains and measured unwrapped relative phase separately. Define phase drift or slips relative to the nominal offset and estimator uncertainty before testing. A reduced gain can coexist with measured phase locking through the body and environment. Score falls or failed support, time to regain stable gait, delay from actual contact to lift-off, and control effort. Count failed trials explicitly. Predeclare a practical effect size and a tolerated change in fall rate. Support for a benefit specific to selective desynchronization requires measured loss of locking and a recovery benefit beyond the fixed-offset, weak-coupling and shuffled-release controls within the fall-rate bound. If gains help while locking persists, report an effect of gain adaptation. Assess any claim of human-like movement separately against human kinematic data.
+
 ## 6. Measurement and analysis requirements
 
 Record sensor sampling rates by modality, estimator update rates, policy update rates, actuator rates, timestamp uncertainty, and measured end-to-end behavioral latency separately. For each experiment, report task outcomes, computational cost, failure events, adaptation dynamics, and uncertainty intervals across repeated seeds and environments. Predefine primary endpoints and minimum practically relevant effects before comparing methods.
